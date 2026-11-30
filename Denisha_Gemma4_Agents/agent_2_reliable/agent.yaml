@@ -1,4 +1,4 @@
-name: denisha_reliable_integrated_v3
+name: denisha_evidence_repair_v1
 model: gemma-4-31b-it-qat-w4a16-ct
 instruction: !include prompts/system.md
 tools:
