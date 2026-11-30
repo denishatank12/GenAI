@@ -39,8 +39,9 @@ def check_variant(path: Path):
         yaml.load(p.read_text(), Loader=KaggleLoader); check_includes(p.read_text(), p.parent, path)
 
 def main():
-    ap=argparse.ArgumentParser(); ap.add_argument('--variant',choices=['agent_1_tool_policy','agent_2_integrated']); a=ap.parse_args()
-    variants=[ROOT/a.variant] if a.variant else [ROOT/'agent_1_tool_policy',ROOT/'agent_2_integrated']
+    variants_list=['agent_1_tool_policy','agent_2_integrated','agent_2_reliable']
+    ap=argparse.ArgumentParser(); ap.add_argument('--variant',choices=variants_list); a=ap.parse_args()
+    variants=[ROOT/a.variant] if a.variant else [ROOT/name for name in variants_list]
     for v in variants: check_variant(v); print('PASS:',v.name)
     print('All Gemma agent configuration smoke tests passed')
 if __name__=='__main__': main()
