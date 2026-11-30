@@ -17,7 +17,9 @@ def validate_submission(path: Path) -> None:
     require_path("submission root", path)
     root = path / "agent.yaml"
     require_path("agent.yaml", root)
-    for relative in ("eval_config.yaml", "configs", "prompts", "sub_agents"):
+    # sub_agents is optional: a valid single-agent submission may use only
+    # the root agent, prompts, configs, and skills.
+    for relative in ("eval_config.yaml", "configs", "prompts"):
         require_path(relative, path / relative)
     for adapter_dir in (path / "adapters").glob("*") if (path / "adapters").is_dir() else []:
         if not adapter_dir.is_dir():
