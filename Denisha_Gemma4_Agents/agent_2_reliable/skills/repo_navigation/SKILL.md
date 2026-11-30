@@ -1,5 +1,5 @@
 ---
-name: repo_navigation
+name: repo-navigation
 description: Focused recipes for locating Python definitions, callers, exports, and tests quickly.
 ---
 
